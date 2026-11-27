@@ -1,0 +1,42 @@
+diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
+index b0be5b0fa..e4b1b3d15 100644
+--- a/arch/arm/boot/dts/Makefile
++++ b/arch/arm/boot/dts/Makefile
+@@ -1415,7 +1415,8 @@ ifdef CONFIG_ARCH_BSP
+ dtb-$(CONFIG_ARCH_HI3516CV610) += \
+ 	hi3516cv610-demb.dtb \
+ 	hi3516cv610-demb-flash.dtb \
+-	hi3516cv610-demb-emmc.dtb
++	hi3516cv610-demb-emmc.dtb \
++	hi3516cv610-demb-flash-sd.dtb
+ dtb-$(CONFIG_ARCH_HI3516CV608) += \
+ 	hi3516cv608-demb.dtb \
+ 	hi3516cv608-demb-flash.dtb \
+diff --git a/arch/arm/boot/dts/hi3516cv610-demb-flash-sd.dts b/arch/arm/boot/dts/hi3516cv610-demb-flash-sd.dts
+new file mode 100644
+index 000000000..b5143356d
+--- /dev/null
++++ b/arch/arm/boot/dts/hi3516cv610-demb-flash-sd.dts
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Hi3516CV610 board that boots from SPI flash and has an SD card slot on
++ * SDIO0 (controller 0x10030000), as the vendor firmware of a CV613 + IMX335
++ * camera sets it up: card power enable inverted. The bus runs at the
++ * 50 MHz the SoC tree allows (the vendor firmware held it to 25 MHz).
++ */
++#include "hi3516cv610-demb.dts"
++
++&mmc0 {
++	status = "disabled";
++};
++
++&sdio0 {
++	pm_runtime_enable;
++	pwr_en_inverted;
++	status = "okay";
++};
++
++&sdio1 {
++	status = "disabled";
++};

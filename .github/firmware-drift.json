@@ -295,6 +295,27 @@
       "note": "device-local copy"
     },
     {
+      "builder": "devices/hi3516cv6xx_ultimate_tipoman-h5svx/br-ext-chip-hisilicon/board/hi3516cv6xx/hi3516cv6xx.tipoman-h5svx.config",
+      "firmware": "br-ext-chip-hisilicon/board/hi3516cv6xx/hi3516cv6xx.generic.config",
+      "blob": "c1c3455c571ed5dedbd40a3d7eadbd0a752300f4",
+      "reconciled": "2026-12-02",
+      "note": "generic config plus the flash-sd DTB, cfg80211 as a module with WEXT, SCSI/sd/usb-storage as modules, and CRAMFS off"
+    },
+    {
+      "builder": "devices/hi3516cv6xx_ultimate_tipoman-h5svx/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "06bc7335546c6cd1509c778a83f7a3812d3566db",
+      "reconciled": "2026-12-02",
+      "note": "shared wireless adapter table plus the aic8800-generic-usb profile"
+    },
+    {
+      "builder": "devices/hi3516cv6xx_ultimate_tipoman-h5svx/general/package/aic8800-openipc/aic8800-openipc.mk",
+      "firmware": "general/package/aic8800-openipc/aic8800-openipc.mk",
+      "blob": "fa99ef072197422abdb78bc68c127720d1b1c58b",
+      "reconciled": "2026-12-02",
+      "note": "firmware's package plus CONFIG_PREALLOC_RX_SKB=n; the D80 firmware install is firmware's own since #3003"
+    },
+    {
       "builder": "devices/hi3516ev300_ultimate_rvi-1ncmw2028/general/package/hisilicon-osdrv-hi3516ev200/files/script/load_hisilicon",
       "firmware": "general/package/hisilicon-osdrv-hi3516ev200/files/script/load_hisilicon",
       "blob": "18f88b4f8fba3a3fdc317c0af293280b1ddf6754",
@@ -745,6 +766,8 @@
   ],
   "builder_only_symbols": {
     "BR2_PACKAGE_ADAPTIVE_LINK": "FPV link adaptation; firmware ships the package but no firmware defconfig enables it",
+    "BR2_PACKAGE_AIC8800_OPENIPC": "AIC8800 USB Wi-Fi; firmware ships the package but no firmware defconfig enables it (the TipoMan H5SVX dongle)",
+    "BR2_PACKAGE_AIC8800_OPENIPC_D80": "chip-variant choice of AIC8800_OPENIPC",
     "BR2_PACKAGE_ATBM_WIFI": "ATBM wifi, only retail models here carry the part",
     "BR2_PACKAGE_ATBM_WIFI_INTERFACE_USB": "sub-option of ATBM_WIFI",
     "BR2_PACKAGE_ATBM_WIFI_MODEL_6012B": "sub-option of ATBM_WIFI",
