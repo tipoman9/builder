@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+# TipoMan H5SVX: the ALARM-OUT pad as a GPIO, to drive a flash.
+#
+# The stock firmware's hw.cfg names GPIO 11 (GPIO1_3) as alarm_gpio_out0.
+# Its pad register, 0x11130044, resets to function 0 (JTAG_TCK). Function 2
+# (0x1202) is GPIO1_3. The stock U-Boot writes 0x1202 at power-on, and so
+# does the vendor SDK, but only with ir_auto=1. Under OpenIPC nothing writes
+# it, so GPIO 11 never reaches the pin until this runs. It runs after
+# S70vendor, so nothing loaded later can turn the pad back to I2S0_WS.
+#
+# Only the pad function changes here. The pin is left as an input, so the
+# flash is not driven until something sets it, e.g.
+#   ipctool gpio set 11 1
+#
+# The stock U-Boot environment has hwcfg_alarm_out0_level=0: the stock
+# firmware treated the output as active low.
+
+case "$1" in
+	start)
+		devmem 0x11130044 32 0x1202    # pad 11: JTAG_TCK -> GPIO1_3 (GPIO 11)
+		;;
+
+	stop)
+		;;
+
+	*)
+		echo "Usage: $0 {start}"
+		exit 1
+		;;
+esac

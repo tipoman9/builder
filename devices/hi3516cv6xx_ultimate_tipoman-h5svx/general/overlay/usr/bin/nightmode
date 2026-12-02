@@ -1,0 +1,44 @@
+#!/bin/sh
+# nightmode on|off|toggle|status  -  H5SVX day/night switch without majestic.
+#
+# IR-cut: two-input H-bridge on GPIO 1 (GPIO0_1) and GPIO 9 (GPIO1_1), as in the
+# stock hw.cfg (ircut_gpio_p/n, ircut_hold_ms = 150). One input is pulsed high
+# while the other is held low, then both go low so the coil rests unpowered.
+# IR LEDs: GPIO 10 (GPIO1_2), active high (stock light_ir_gpio). IR_LED_PIN= disables.
+# If day and night come out reversed, swap DAY_PIN and NIGHT_PIN.
+DAY_PIN=${DAY_PIN:-1}
+NIGHT_PIN=${NIGHT_PIN:-9}
+IR_LED_PIN=${IR_LED_PIN-10}
+HOLD_MS=${HOLD_MS:-150}
+STATE=/tmp/nightmode.state
+
+# gpio <number> <0|1>: number = bank*8 + bit; data first, then direction, so no glitch
+gpio() {
+	m=$((1 << ($1 % 8))); base=$((0x11090000 + ($1 / 8) * 0x1000))
+	devmem $(printf 0x%x $((base + (m << 2)))) 32 $(($2 ? m : 0))
+	d=$(printf 0x%x $((base + 0x400)))
+	devmem $d 32 $(($(devmem $d 32) | m))
+}
+
+pulse() {
+	gpio $2 0; gpio $1 1
+	usleep $((HOLD_MS * 1000))
+	gpio $1 0; gpio $2 0
+}
+
+case "$1" in
+	on|night)
+		pulse $NIGHT_PIN $DAY_PIN
+		[ -n "$IR_LED_PIN" ] && gpio $IR_LED_PIN 1
+		echo on > $STATE ;;
+	off|day)
+		[ -n "$IR_LED_PIN" ] && gpio $IR_LED_PIN 0
+		pulse $DAY_PIN $NIGHT_PIN
+		echo off > $STATE ;;
+	toggle)
+		[ "$(cat $STATE 2>/dev/null)" = on ] && exec "$0" off || exec "$0" on ;;
+	status)
+		cat $STATE 2>/dev/null || echo unknown ;;
+	*)
+		echo "Usage: ${0##*/} on|off|toggle|status" >&2; exit 1 ;;
+esac

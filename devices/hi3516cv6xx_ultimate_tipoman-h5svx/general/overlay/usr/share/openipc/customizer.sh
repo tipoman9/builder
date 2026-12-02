@@ -22,4 +22,11 @@ fw_setenv wlandev aic8800-generic-usb
 #
 cli -s .isp.sensorConfig /etc/sensors/imx335_i2c_5M_2lane.ini
 #
+# IR-cut: a two-input H-bridge on GPIO0_1 (1) and GPIO1_1 (9), the pair the
+# stock hw.cfg names (ircut_gpio_p/n). It needs both inputs driven; a lone pin
+# with the other left as an input does not move it.
+#
+cli -s .nightMode.irCutPin1 1
+cli -s .nightMode.irCutPin2 9
+#
 exit 0
