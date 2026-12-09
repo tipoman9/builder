@@ -55,3 +55,61 @@
 # BLE scan filter (aic8800-openipc installs the whole fw/aic8800D80 set).
 /lib/firmware/aic8800D80/fmacfw_8800d80_u02_ipc.bin
 /lib/firmware/aic8800D80/fw_ble_scan_ad_filter.bin
+# BlueZ is here for Bluetooth LE only. bluetoothd, bluetoothctl and gatttool
+# link libglib and libdbus alone: the rest of glib (gio, gobject and what only
+# they use), the pcre2/ncurses/readline extras and the BR/EDR-only or test
+# tools go. Kept: bluetoothctl, gatttool, hciconfig, hcitool, hcidump.
+/usr/bin/bluemoon
+/usr/bin/btattach
+/usr/bin/ciptool
+/usr/bin/dbus-launch
+/usr/bin/dbus-run-session
+/usr/bin/dbus-test-tool
+/usr/bin/dbus-update-activation-environment
+/usr/bin/gapplication
+/usr/bin/gdbus
+/usr/bin/gio
+/usr/bin/gio-querymodules
+/usr/bin/gresource
+/usr/bin/gsettings
+/usr/bin/hciattach
+/usr/bin/isotest
+/usr/bin/l2ping
+/usr/bin/l2test
+/usr/bin/mpris-proxy
+/usr/bin/pcre2grep
+/usr/bin/pcre2test
+/usr/bin/rctest
+/usr/bin/rfcomm
+/usr/bin/sdptool
+/usr/lib/libffi.so
+/usr/lib/libffi.so.8
+/usr/lib/libffi.so.8.1.2
+/usr/lib/libform.so
+/usr/lib/libform.so.6
+/usr/lib/libform.so.6.4
+/usr/lib/libgio-2.0.so
+/usr/lib/libgio-2.0.so.0
+/usr/lib/libgio-2.0.so.0.7600.1
+/usr/lib/libgmodule-2.0.so
+/usr/lib/libgmodule-2.0.so.0
+/usr/lib/libgmodule-2.0.so.0.7600.1
+/usr/lib/libgobject-2.0.so
+/usr/lib/libgobject-2.0.so.0
+/usr/lib/libgobject-2.0.so.0.7600.1
+/usr/lib/libgthread-2.0.so
+/usr/lib/libgthread-2.0.so.0
+/usr/lib/libgthread-2.0.so.0.7600.1
+/usr/lib/libhistory.so
+/usr/lib/libhistory.so.8
+/usr/lib/libhistory.so.8.2
+/usr/lib/libmenu.so
+/usr/lib/libmenu.so.6
+/usr/lib/libmenu.so.6.4
+/usr/lib/libpanel.so
+/usr/lib/libpanel.so.6
+/usr/lib/libpanel.so.6.4
+/usr/lib/libpcre2-posix.so
+/usr/lib/libpcre2-posix.so.3
+/usr/lib/libpcre2-posix.so.3.0.4
+/usr/share/glib-2.0/valgrind/glib.supp
